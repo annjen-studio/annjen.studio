@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>annjen studio</title>
+<meta name="description" content="annjen studio makes little tools that make life a little easier. Projects include Planner, a paper-planner view of your Google Calendar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23869f79'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23f4f0eb'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Jost;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/jost-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Jost;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f0eb,#1b1917);
+  --card:light-dark(#fbf9f6,#23211e);
+  --ink:light-dark(#2b2826,#ece7e1);
+  --muted:light-dark(#6b655f,#a39c94);
+  --rule:light-dark(#e2dbd2,#34302c);
+  --accent:light-dark(#869f79,#a3b897);
+  --accent-ink:light-dark(#5f7653,#bccdb2);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:Jost,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+.wrap{width:min(880px,100% - 48px);margin:0 auto}
+.label{font:400 11px/1.4 var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0}
+
+/* header */
+.top{display:flex;align-items:baseline;gap:12px;padding:32px 0}
+.mark{font:400 24px/1 var(--serif);letter-spacing:.14em;color:var(--accent-ink);text-decoration:none}
+.mark small{font:400 10px/1 var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-left:6px}
+
+/* hero */
+.hero{padding:88px 0 96px}
+.hero .label{margin-bottom:20px}
+h1{font:300 clamp(36px,6vw,56px)/1.15 var(--serif);letter-spacing:.01em;margin:0;max-width:16em}
+h1 em{font-style:italic;color:var(--accent-ink)}
+
+/* projects */
+main{flex:1}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;padding:32px 0 0;list-style:none;margin:0}
+.card{display:flex;flex-direction:column;height:100%;padding:28px;background:var(--card);border:1px solid var(--rule);border-radius:4px;
+  text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.logo{width:56px;height:56px;border-radius:12px;margin-bottom:28px;display:block;box-shadow:0 0 0 1px light-dark(transparent,#3a3632)}
+.card h2{font:400 30px/1.15 var(--serif);margin:0 0 10px}
+.card p{color:var(--muted);margin:0 0 28px;flex:1}
+.go{font:400 11px/1 var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:8px}
+.go span{transition:transform .2s}
+.card:hover .go span{transform:translateX(3px)}
+
+footer{padding:96px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+.mail{text-transform:none;letter-spacing:.5px;font-size:13px}
+footer a:hover{color:var(--accent-ink)}
+@media (prefers-reduced-motion:reduce){.card,.go span{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="/">annjen<small>studio</small></a>
+</header>
+
+<section class="wrap hero">
+  <p class="label">Apps &amp; tools</p>
+  <h1>Little tools <em>that make life a little easier.</em></h1>
+</section>
+
+<main class="wrap">
+  <div class="section-head"><h2 class="label">Projects</h2></div>
+  <ul class="grid">
+    <li>
+      <a class="card" href="https://planner.annjen.studio">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181b"/><rect x="7" y="9" width="18" height="6" rx="1.5" fill="#f4d6b6"/><rect x="7" y="18" width="12" height="6" rx="1.5" fill="#c7e0ef"/></svg>
+        <h2>Planner</h2>
+        <p>Your Google Calendar, laid out like a paper planner: one column per month, one row per day, events as blocks of colour.</p>
+        <span class="go">Open Planner <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+  </ul>
+</main>
+
+<footer class="wrap">
+  <p class="label">© 2026 annjen studio</p>
+  <p class="label"><a class="mail" href="mailto:info@annjen.com">info@annjen.com</a></p>
+</footer>
+</body>
+</html>
